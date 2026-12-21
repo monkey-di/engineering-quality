@@ -1,0 +1,128 @@
+{
+  "v1": [
+    {
+      "samples": 18,
+      "violations": 3,
+      "ms": 6136
+    },
+    {
+      "samples": 5,
+      "violations": 3,
+      "ms": 3155
+    },
+    {
+      "samples": 11,
+      "violations": 5,
+      "ms": 2950
+    },
+    {
+      "samples": 12,
+      "violations": 3,
+      "ms": 5880
+    },
+    {
+      "samples": 30,
+      "violations": 9,
+      "ms": 19834
+    },
+    {
+      "samples": 32,
+      "violations": 14,
+      "ms": 4830
+    },
+    {
+      "samples": 4,
+      "violations": 2,
+      "ms": 3067
+    },
+    {
+      "samples": 12,
+      "violations": 4,
+      "ms": 5015
+    },
+    {
+      "samples": 27,
+      "violations": 8,
+      "ms": 6870
+    },
+    {
+      "samples": 24,
+      "violations": 4,
+      "ms": 3501
+    },
+    {
+      "samples": 12,
+      "violations": 3,
+      "ms": 4676
+    },
+    {
+      "samples": 3,
+      "violations": 0,
+      "ms": 3319
+    },
+    {
+      "samples": 3,
+      "violations": 1,
+      "ms": 3304
+    },
+    {
+      "samples": 3,
+      "violations": 1,
+      "ms": 3187
+    },
+    {
+      "samples": 2,
+      "violations": 0,
+      "ms": 3598
+    },
+    {
+      "samples": 2,
+      "violations": 1,
+      "ms": 3588
+    },
+    {
+      "samples": 2,
+      "violations": 1,
+      "ms": 3684
+    },
+    {
+      "samples": 14,
+      "violations": 4,
+      "ms": 7086
+    },
+    {
+      "samples": 8,
+      "violations": 1,
+      "ms": 6272
+    },
+    {
+      "samples": 309,
+      "violations": 0,
+      "ms": 5731
+    },
+    {
+      "samples": 72,
+      "violations": 32,
+      "ms": 3624
+    }
+  ],
+  "scope-final": {
+    "total": 1032,
+    "covered": 635,
+    "samples": 4666,
+    "failed": 478,
+    "stateFailed": 31,
+    "errors": 0,
+    "ms": 319281
+  },
+  "routes-final": {
+    "violations": 36,
+    "samples": 355,
+    "ms": 200285
+  },
+  "buttons": {
+    "violations": 0,
+    "samples": 23,
+    "ms": 165222
+  }
+}

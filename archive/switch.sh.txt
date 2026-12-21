@@ -1,0 +1,48 @@
+db_cancel_pause() {
+  local role
+  cmp "$record/marker" "$state/interrupted"
+  db_check_volumes "$old"
+  test "$(db_container)" = "$old"
+  test "$(db_system)" = "$(head -1 "$record/identity")"
+  db_schema | cmp - "$record/schema"
+  for role in runtime web; do
+    awk -v role="$role" '$1==role{print $2}' "$record/before" >"$record/$role"
+  done
+  check_paused "$record"
+  db_resume "$record/before"
+  mv -T "$state/interrupted" "$record/returned"
+}
+db_switch() {
+  local image=$1 build=$2 record old
+  [[ $build =~ ^build\.[[:alnum:]]{8}$ && ! -e $state/interrupted ]]
+  check_images "$keys/images" running
+  old=$(db_container)
+  [[ $image =~ ^sha256:[a-f0-9]{64}$ && $old != "$image" && $old == "$(db_id "$project-db")" ]]
+  test "$(db_id "$image")" = "$image"
+  record=$(mktemp -d "$keys/patch.XXXXXXXX")
+  cp "$keys/images" "$record/before"
+  sed "s/^db .*/db $image/" "$record/before" >"$record/after"
+  docker tag "$old" "$project-db:$(basename "$record" | tr A-Z a-z)"
+  db_volume_ids >"$record/volumes"
+  db_schema >"$record/schema"
+  { db_system; echo; compose exec -T db sha256sum /var/lib/sample-config/pgbackrest.conf; } >"$record/identity"
+  db_check_volumes "$image"
+  db_previous
+  printf 'db %s %s\n' "$build" "${record##*/}" >"$record/marker"
+  db_copy "$record/marker" "$state/interrupted"
+  step journal
+  db_pause
+  step paused
+  if ! db_schema | cmp - "$record/schema" || ! check_queue database paused; then
+    db_cancel_pause
+    return 1
+  fi
+  pilot backup full
+  pilot backup verify
+  step backup
+  db_replace "$image"
+  db_resume "$record/after"
+  if [[ -s $record/updated ]]; then db_copy "$record/updated" "$state/previous"; fi
+  step previous
+  mv -T "$state/interrupted" "$record/complete"
+}

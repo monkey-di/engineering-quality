@@ -1,0 +1,23 @@
+#!/bin/sh
+# Не назначаем общих меток старой сборке. Оба ID относятся к одному снимку.
+set -eu
+work=$1
+base=${2:-}
+if test -z "$base"; then
+  change=$(git log --first-parent -1 --format=%H --diff-filter=A -- db/migrations)
+  base=$(git rev-parse "${change:?Нет предыдущей схемы}^1")
+elif test "$base" = "$(git rev-parse HEAD)" ||
+  git diff --quiet "$base" HEAD -- apps db packages ops tests '*.json' Dockerfile compose.yaml; then
+  change=$(git log --first-parent -1 --format=%H -- apps db packages ops tests '*.json' Dockerfile compose.yaml)
+  base=$(git rev-parse "${change:?Нет предыдущей поставки}^1")
+fi
+echo "Предыдущая поставка $base"
+mkdir "$work/previous"
+git archive "$base" >"$work/previous.tar"
+(umask 022; tar xf "$work/previous.tar" -C "$work/previous")
+current=$(node ops/version.ts)
+cd "$work/previous"
+test "$(node ops/version.ts)" != "$current"
+export DOCKER_BUILDKIT=0
+docker build --target test --shm-size=3300m --iidfile "$work/tools.id" .
+docker build --target runtime --shm-size=3300m --iidfile "$work/api.id" .

@@ -1,0 +1,80 @@
+rules:
+  - id: compose-isolation
+    severity: ERROR
+    languages: [generic]
+    paths:
+      include: ["compose.yaml", "compose.*.yaml"]
+    message: Нарушена изоляция стенда
+    pattern-regex: 'docker\.sock|privileged:\s*true|network_mode:\s*host|external:\s*true'
+  - id: unsafe-execution
+    severity: ERROR
+    languages: [typescript, javascript, python]
+    message: Динамическое исполнение кода
+    pattern: eval(...)
+  - id: public-html
+    severity: ERROR
+    languages: [generic]
+    paths:
+      include: ["*.vue"]
+    message: Необработанная разметка в интерфейсе
+    pattern-regex: '\bv-html\b|\.(?:innerHTML|outerHTML)\s*=|\.insertAdjacentHTML\s*\(|\beval\s*\('
+  - id: sensitive-log
+    severity: ERROR
+    languages: [typescript, javascript]
+    message: Данные запроса в журнале
+    pattern-either:
+      - pattern: console.$METHOD(..., $REQUEST.headers, ...)
+      - pattern: console.$METHOD(..., $REQUEST.body, ...)
+      - pattern: console.$METHOD(..., process.env, ...)
+  - id: unbound-sql
+    severity: ERROR
+    languages: [typescript, javascript]
+    message: Проверить привязку параметров SQL
+    pattern-either:
+      - pattern: $CLIENT.query("..." + $EXPR, ...)
+      - pattern: $CLIENT.query($EXPR + "...", ...)
+  - id: dynamic-dom
+    severity: ERROR
+    languages: [typescript, javascript]
+    message: Не вставляйте строку как разметку
+    pattern-either:
+      - pattern: $NODE.innerHTML = $VALUE
+      - pattern: $NODE.outerHTML = $VALUE
+      - pattern: $NODE.insertAdjacentHTML(...)
+      - pattern: document.write(...)
+  - id: request-data
+    severity: ERROR
+    languages: [typescript, javascript]
+    message: Данные запроса в тексте SQL, адресе исходящего запроса или журнале
+    mode: taint
+    pattern-sources:
+      - pattern: $REQUEST.body
+      - pattern: $REQUEST.cookies
+      - pattern: $REQUEST.headers
+      - pattern: $REQUEST.params
+      - pattern: $REQUEST.query
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: $DB.query($INPUT, ...)
+              - pattern: fetch($INPUT, ...)
+              - pattern: exec($INPUT, ...)
+          - focus-metavariable: $INPUT
+      - pattern: $APP.log.$METHOD(...)
+      - pattern: console.$METHOD(...)
+  - id: insecure-tls
+    severity: ERROR
+    languages: [typescript, javascript]
+    message: Запрещено отключать проверку сертификата
+    pattern-either:
+      - pattern: '({..., rejectUnauthorized: false, ...})'
+      - pattern: process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0"
+  - id: unsafe-python
+    severity: ERROR
+    languages: [python]
+    message: Нельзя исполнять строки или отключать проверку сертификата
+    pattern-either:
+      - pattern: exec(...)
+      - pattern: os.system(...)
+      - pattern: $CALL(..., shell=True, ...)
+      - pattern: $CALL(..., verify=False, ...)

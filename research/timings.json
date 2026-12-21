@@ -1,0 +1,525 @@
+[
+  {
+    "mode": "browser",
+    "passed": false,
+    "ms": 1634863,
+    "stages": [
+      {
+        "name": "prepare",
+        "code": 0,
+        "ms": 1163143
+      },
+      {
+        "name": "control",
+        "code": 0,
+        "ms": 17356
+      },
+      {
+        "name": "e2e",
+        "code": 1,
+        "ms": 425271
+      }
+    ]
+  },
+  {
+    "mode": "browser",
+    "passed": false,
+    "ms": 2166355,
+    "stages": [
+      {
+        "name": "prepare",
+        "code": 0,
+        "ms": 706902
+      },
+      {
+        "name": "control",
+        "code": 0,
+        "ms": 21624
+      },
+      {
+        "name": "e2e",
+        "code": 0,
+        "ms": 508550
+      },
+      {
+        "name": "restart",
+        "code": 0,
+        "ms": 51223
+      },
+      {
+        "name": "labels",
+        "code": 0,
+        "ms": 335
+      },
+      {
+        "name": "health",
+        "code": 0,
+        "ms": 2997
+      },
+      {
+        "name": "evidence",
+        "code": 0,
+        "ms": 6568
+      },
+      {
+        "name": "webkit",
+        "code": 1,
+        "ms": 888574
+      }
+    ]
+  },
+  {
+    "mode": "browser",
+    "passed": false,
+    "ms": 3481447,
+    "stages": [
+      {
+        "name": "prepare",
+        "code": 0,
+        "ms": 1527659
+      },
+      {
+        "name": "control",
+        "code": 0,
+        "ms": 18143
+      },
+      {
+        "name": "e2e",
+        "code": 0,
+        "ms": 497269
+      },
+      {
+        "name": "restart",
+        "code": 0,
+        "ms": 83404
+      },
+      {
+        "name": "labels",
+        "code": 0,
+        "ms": 1537
+      },
+      {
+        "name": "health",
+        "code": 0,
+        "ms": 2502
+      },
+      {
+        "name": "evidence",
+        "code": 0,
+        "ms": 5603
+      },
+      {
+        "name": "webkit",
+        "code": 1,
+        "ms": 1386933
+      }
+    ]
+  },
+  {
+    "mode": "critical",
+    "passed": false,
+    "ms": 16781,
+    "stages": [
+      {
+        "name": "prepare",
+        "code": 0,
+        "ms": 12790
+      },
+      {
+        "name": "leaks",
+        "code": 1,
+        "ms": 3991
+      }
+    ]
+  },
+  {
+    "mode": "critical",
+    "passed": false,
+    "ms": 68505,
+    "stages": [
+      {
+        "name": "prepare",
+        "code": 0,
+        "ms": 48025
+      },
+      {
+        "name": "leaks",
+        "code": 0,
+        "ms": 5116
+      },
+      {
+        "name": "check",
+        "code": 1,
+        "ms": 15363
+      }
+    ]
+  },
+  {
+    "mode": "critical",
+    "passed": true,
+    "ms": 550209,
+    "stages": [
+      {
+        "name": "prepare",
+        "code": 0,
+        "ms": 15489
+      },
+      {
+        "name": "leaks",
+        "code": 0,
+        "ms": 4711
+      },
+      {
+        "name": "check",
+        "code": 0,
+        "ms": 82529
+      },
+      {
+        "name": "imports",
+        "code": 0,
+        "ms": 2242
+      },
+      {
+        "name": "model",
+        "code": 0,
+        "ms": 975
+      },
+      {
+        "name": "integration",
+        "code": 0,
+        "ms": 201293
+      },
+      {
+        "name": "build",
+        "code": 0,
+        "ms": 7311
+      },
+      {
+        "name": "contracts",
+        "code": 0,
+        "ms": 12817
+      },
+      {
+        "name": "parser",
+        "code": 0,
+        "ms": 10186
+      },
+      {
+        "name": "bridge",
+        "code": 0,
+        "ms": 16740
+      },
+      {
+        "name": "semgrep",
+        "code": 0,
+        "ms": 10357
+      },
+      {
+        "name": "config",
+        "code": 0,
+        "ms": 4337
+      },
+      {
+        "name": "npm-audit",
+        "code": 0,
+        "ms": 1356
+      },
+      {
+        "name": "pip-audit",
+        "code": 0,
+        "ms": 19980
+      },
+      {
+        "name": "quality",
+        "code": 0,
+        "ms": 3631
+      },
+      {
+        "name": "mutation",
+        "code": 0,
+        "ms": 154743
+      },
+      {
+        "name": "validate",
+        "code": 0,
+        "ms": 1510
+      }
+    ]
+  },
+  {
+    "mode": "critical",
+    "passed": true,
+    "ms": 682828,
+    "stages": [
+      {
+        "name": "prepare",
+        "code": 0,
+        "ms": 62015
+      },
+      {
+        "name": "leaks",
+        "code": 0,
+        "ms": 5609
+      },
+      {
+        "name": "check",
+        "code": 0,
+        "ms": 95433
+      },
+      {
+        "name": "imports",
+        "code": 0,
+        "ms": 3195
+      },
+      {
+        "name": "model",
+        "code": 0,
+        "ms": 905
+      },
+      {
+        "name": "integration",
+        "code": 0,
+        "ms": 213712
+      },
+      {
+        "name": "build",
+        "code": 0,
+        "ms": 9450
+      },
+      {
+        "name": "contracts",
+        "code": 0,
+        "ms": 13394
+      },
+      {
+        "name": "parser",
+        "code": 0,
+        "ms": 10835
+      },
+      {
+        "name": "bridge",
+        "code": 0,
+        "ms": 21171
+      },
+      {
+        "name": "semgrep",
+        "code": 0,
+        "ms": 15594
+      },
+      {
+        "name": "config",
+        "code": 0,
+        "ms": 6742
+      },
+      {
+        "name": "npm-audit",
+        "code": 0,
+        "ms": 1812
+      },
+      {
+        "name": "pip-audit",
+        "code": 0,
+        "ms": 7170
+      },
+      {
+        "name": "quality",
+        "code": 0,
+        "ms": 18356
+      },
+      {
+        "name": "mutation",
+        "code": 0,
+        "ms": 195940
+      },
+      {
+        "name": "validate",
+        "code": 0,
+        "ms": 1495
+      }
+    ]
+  },
+  {
+    "mode": "critical",
+    "passed": true,
+    "ms": 786385,
+    "stages": [
+      {
+        "name": "prepare",
+        "code": 0,
+        "ms": 44384
+      },
+      {
+        "name": "leaks",
+        "code": 0,
+        "ms": 4930
+      },
+      {
+        "name": "check",
+        "code": 0,
+        "ms": 94273
+      },
+      {
+        "name": "imports",
+        "code": 0,
+        "ms": 2651
+      },
+      {
+        "name": "model",
+        "code": 0,
+        "ms": 1054
+      },
+      {
+        "name": "integration",
+        "code": 0,
+        "ms": 262440
+      },
+      {
+        "name": "build",
+        "code": 0,
+        "ms": 11398
+      },
+      {
+        "name": "contracts",
+        "code": 0,
+        "ms": 19311
+      },
+      {
+        "name": "parser",
+        "code": 0,
+        "ms": 16042
+      },
+      {
+        "name": "bridge",
+        "code": 0,
+        "ms": 24316
+      },
+      {
+        "name": "semgrep",
+        "code": 0,
+        "ms": 41339
+      },
+      {
+        "name": "config",
+        "code": 0,
+        "ms": 10412
+      },
+      {
+        "name": "npm-audit",
+        "code": 0,
+        "ms": 1631
+      },
+      {
+        "name": "pip-audit",
+        "code": 0,
+        "ms": 7771
+      },
+      {
+        "name": "quality",
+        "code": 0,
+        "ms": 4711
+      },
+      {
+        "name": "mutation",
+        "code": 0,
+        "ms": 222171
+      },
+      {
+        "name": "validate",
+        "code": 0,
+        "ms": 17550
+      }
+    ]
+  },
+  {
+    "mode": "critical",
+    "passed": true,
+    "ms": 4792159,
+    "stages": [
+      {
+        "name": "prepare",
+        "code": 0,
+        "ms": 136806
+      },
+      {
+        "name": "leaks",
+        "code": 0,
+        "ms": 9658
+      },
+      {
+        "name": "check",
+        "code": 0,
+        "ms": 181673
+      },
+      {
+        "name": "imports",
+        "code": 0,
+        "ms": 2852
+      },
+      {
+        "name": "model",
+        "code": 0,
+        "ms": 935
+      },
+      {
+        "name": "integration",
+        "code": 0,
+        "ms": 3910840
+      },
+      {
+        "name": "build",
+        "code": 0,
+        "ms": 9758
+      },
+      {
+        "name": "contracts",
+        "code": 0,
+        "ms": 16742
+      },
+      {
+        "name": "parser",
+        "code": 0,
+        "ms": 13593
+      },
+      {
+        "name": "bridge",
+        "code": 0,
+        "ms": 97515
+      },
+      {
+        "name": "semgrep",
+        "code": 0,
+        "ms": 34788
+      },
+      {
+        "name": "config",
+        "code": 0,
+        "ms": 8335
+      },
+      {
+        "name": "npm-audit",
+        "code": 0,
+        "ms": 1856
+      },
+      {
+        "name": "pip-audit",
+        "code": 0,
+        "ms": 26026
+      },
+      {
+        "name": "quality",
+        "code": 0,
+        "ms": 4851
+      },
+      {
+        "name": "mutation",
+        "code": 0,
+        "ms": 323076
+      },
+      {
+        "name": "validate",
+        "code": 0,
+        "ms": 12852
+      }
+    ]
+  }
+]

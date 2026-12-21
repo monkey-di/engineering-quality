@@ -1,0 +1,10 @@
+{
+  "name": "engineering-quality",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test examples/sample.ts test/*.test.ts",
+    "demo": "node examples/demo.ts"
+  }
+}
